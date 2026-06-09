@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <button class="icon-btn" id="settings-btn" title="Einstellungen">☰</button>
+      <div class="blinds" id="blinds">Blinds 10 / 20</div>
+      <span style="width:38px"></span>
+    </header>
+
+    <section class="opponents" id="opponents"></section>
+
+    <section class="center">
+      <div class="community" id="community"></div>
+      <div class="pot"><span class="pot-dot">●</span><span id="pot">0</span></div>
+      <div class="banner" id="banner"></div>
+    </section>
+
+    <section class="you" id="you"></section>
+
+    <footer class="actionbar" id="actionbar">
+      <div class="action-info" id="action-info">Willkommen</div>
+      <div class="action-buttons" id="action-buttons"></div>
+      <div class="raise-row" id="raise-row" hidden>
+        <div class="raise-meta">
+          <span id="raise-amount">0</span>
+          <div class="quick">
+            <button class="chip-btn" data-frac="0.5">½ Pot</button>
+            <button class="chip-btn" data-frac="1">Pot</button>
+            <button class="chip-btn" data-frac="max">All-in</button>
+          </div>
+        </div>
+        <input type="range" id="raise-slider" />
+        <div class="raise-confirm">
+          <button class="btn ghost" id="raise-cancel">Zurück</button>
+          <button class="btn primary" id="raise-ok">Erhöhen</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal" id="settings-modal" hidden>
+    <div class="modal-card">
+      <h2>Neues Spiel</h2>
+      <label class="field">
+        <span>Gegner (Bots)</span>
+        <div class="segmented" id="bots-seg">
+          <button class="seg" data-bots="1">1</button>
+          <button class="seg active" data-bots="3">3</button>
+          <button class="seg" data-bots="5">5</button>
+        </div>
+      </label>
+      <label class="field">
+        <span>Start-Chips</span>
+        <div class="segmented" id="stack-seg">
+          <button class="seg" data-stack="500">500</button>
+          <button class="seg active" data-stack="1000">1000</button>
+          <button class="seg" data-stack="2500">2500</button>
+        </div>
+      </label>
+      <div class="modal-actions">
+        <button class="btn ghost" id="settings-close">Abbrechen</button>
+        <button class="btn primary" id="settings-start">Spiel starten</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
