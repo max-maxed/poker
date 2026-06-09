@@ -132,8 +132,18 @@ function mkBtn(label, cls, onClick) {
 }
 
 function bannerText() {
-  if (!game.winnersInfo) return '';
-  return game.winnersInfo.map((w) => `${w.player.name} gewinnt ${w.amount}${w.descr ? ' – ' + w.descr : ''}`).join(' · ');
+  const w = game.winnersInfo;
+  if (!w || w.length === 0) return '';
+  if (w.length === 1) {
+    return `${w[0].player.name} gewinnt ${w[0].amount}${w[0].descr ? ' – ' + w[0].descr : ''}`;
+  }
+  // Mehrere Gewinner = geteilter Pot
+  const total = w.reduce((s, x) => s + x.amount, 0);
+  const names = w.map((x) => x.player.name).join(' & ');
+  const each = w.map((x) => x.amount);
+  const equal = each.every((a) => a === each[0]);
+  const split = equal ? `je ${each[0]}` : w.map((x) => `${x.player.name}: ${x.amount}`).join(', ');
+  return `Geteilter Pot – ${names} teilen sich ${total} (${split})${w[0].descr ? ' · ' + w[0].descr : ''}`;
 }
 
 // --- Erhöhen ----------------------------------------------------------------
