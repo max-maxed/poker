@@ -93,6 +93,7 @@ function roundBets() { return game.players.reduce((s, p) => s + p.betThisRound, 
 
 function renderActions() {
   const buttons = el('action-buttons');
+  buttons.hidden = false;
   const info = el('action-info');
   el('raise-row').hidden = true;
   buttons.innerHTML = '';
@@ -151,6 +152,7 @@ function openRaise(la) {
   const row = el('raise-row');
   const slider = el('raise-slider');
   row.hidden = false;
+  el('action-buttons').hidden = true;
   slider.min = la.minRaiseTo;
   slider.max = la.maxRaiseTo;
   slider.step = Math.max(1, game.smallBlind);
@@ -166,7 +168,7 @@ function openRaise(la) {
       slider.value = v; el('raise-amount').textContent = v;
     };
   });
-  el('raise-cancel').onclick = () => { row.hidden = true; };
+  el('raise-cancel').onclick = () => { row.hidden = true; el('action-buttons').hidden = false; };
   el('raise-ok').onclick = () => { row.hidden = true; game.act('raise', Number(slider.value)); };
 }
 
