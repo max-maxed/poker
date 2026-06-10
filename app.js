@@ -98,6 +98,12 @@ function renderActions() {
   el('raise-row').hidden = true;
   buttons.innerHTML = '';
 
+  if (game.street === 'idle') {
+    info.textContent = '';
+    buttons.appendChild(mkBtn('Start', 'start', () => game.startHand()));
+    return;
+  }
+
   if (game.street === 'showdown') {
     const human = game.players[0];
     const alive = game.players.filter((p) => p.chips > 0).length;
@@ -187,7 +193,6 @@ function newGame() {
   window.__poker = game;
   buildPlayers();
   render();
-  game.startHand();
 }
 
 function wireSettings() {
