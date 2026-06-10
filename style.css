@@ -100,7 +100,7 @@ body {
 .card .suit { font-size: 18px; margin-top: 1px; }
 .card.red { color: var(--card-red); }
 .card.black { color: var(--card-black); }
-.card.small { width: 30px; height: 43px; border-radius: 7px; padding: 4px 5px; }
+.card.small { width: 30px; height: 43px; border-radius: 7px; padding: 4px 5px; box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
 .card.small .rank { font-size: 12px; }
 .card.small .suit { font-size: 10px; }
 .card.back {

@@ -35,8 +35,8 @@ function buildPlayers() {
       <div class="avatar">${BOT_FACES[(i - 1) % BOT_FACES.length]}<span class="dealer" id="dealer-${i}" hidden>D</span></div>
       <div class="oname">${p.name}</div>
       <div class="ochips" id="chips-${i}">${p.chips}</div>
-      <div class="mini-cards" id="cards-${i}"></div>
-      <div class="oact" id="act-${i}"></div>`;
+      <div class="oact" id="act-${i}"></div>
+      <div class="mini-cards" id="cards-${i}"></div>`;
     opp.appendChild(div);
   }
 
