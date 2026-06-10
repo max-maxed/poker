@@ -29,11 +29,11 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 10px 16px 16px;
+  padding: 6px 16px 10px;
 }
 
 /* Topbar */
-.topbar { display: flex; align-items: center; justify-content: space-between; padding: 6px 0 10px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 4px 0 6px; }
 .blinds { font-size: 13px; color: var(--muted); letter-spacing: 0.02em; }
 .icon-btn {
   background: transparent; border: none; color: var(--ink);
@@ -45,7 +45,7 @@ body {
 /* Gegner-Reihe */
 .opponents {
   display: flex; align-items: flex-start; justify-content: space-around;
-  gap: 6px; padding: 6px 0 2px; min-height: 96px;
+  gap: 6px; padding: 4px 0 0; min-height: 82px;
 }
 .opp { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 64px; position: relative; }
 .opp.folded { opacity: 0.34; }
@@ -80,7 +80,7 @@ body {
 .opp .mini-cards { display: flex; gap: 2px; height: 30px; }
 
 /* Mitte */
-.center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
 .community { display: flex; gap: 8px; min-height: 92px; align-items: center; }
 .pot { display: flex; align-items: center; gap: 7px; font-size: 18px; font-weight: 700; }
 .pot-dot { color: var(--muted); font-size: 11px; }
@@ -108,7 +108,7 @@ body {
 .card.small.back { background: repeating-linear-gradient(-45deg, #18181a 0 2px, #fbfbf9 2px 5px); }
 
 /* Dein Bereich */
-.you { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 0 12px; }
+.you { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px 0 8px; }
 .you .your-cards { display: flex; }
 .you .your-cards .card { width: 72px; height: 102px; }
 .you .your-cards .card:nth-child(1) { transform: rotate(-5deg); margin-right: -14px; z-index: 1; }
