@@ -123,7 +123,7 @@ body {
 .yact { font-size: 11px; color: var(--faint); min-height: 12px; }
 
 /* Action-Bar */
-.actionbar { display: flex; flex-direction: column; gap: 10px; }
+.actionbar { display: flex; flex-direction: column; gap: 10px; min-height: 74px; }
 .action-info { font-size: 12px; color: var(--muted); text-align: center; min-height: 16px; }
 .action-buttons { display: flex; gap: 10px; }
 .btn {
