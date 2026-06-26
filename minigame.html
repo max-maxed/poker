@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Video Poker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="minigame.css" />
+</head>
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <a href="index.html" class="icon-btn back-btn" title="Zurück zum Poker">&#8592;</a>
+      <div class="blinds">Video Poker</div>
+      <span style="width:38px"></span>
+    </header>
+
+    <!-- Auszahlungstabelle -->
+    <section class="paytable">
+      <div class="pt-row pt-head"><span>Hand</span><span>Auszahlung</span></div>
+      <div class="pt-row" data-key="royal">   <span>Royal Flush</span>     <span>800×</span></div>
+      <div class="pt-row" data-key="sf">      <span>Straight Flush</span>  <span>50×</span> </div>
+      <div class="pt-row" data-key="four">    <span>Four of a Kind</span>  <span>25×</span> </div>
+      <div class="pt-row" data-key="fh">      <span>Full House</span>      <span>9×</span>  </div>
+      <div class="pt-row" data-key="flush">   <span>Flush</span>           <span>6×</span>  </div>
+      <div class="pt-row" data-key="str">     <span>Straight</span>        <span>4×</span>  </div>
+      <div class="pt-row" data-key="three">   <span>Three of a Kind</span> <span>3×</span>  </div>
+      <div class="pt-row" data-key="two">     <span>Two Pair</span>        <span>2×</span>  </div>
+      <div class="pt-row" data-key="jacks">   <span>Jacks or Better</span> <span>1×</span>  </div>
+    </section>
+
+    <!-- Credits & Einsatz -->
+    <section class="vp-info">
+      <div class="vp-stat">
+        <div class="vp-label">Credits</div>
+        <div class="vp-value" id="credits">100</div>
+      </div>
+      <div class="vp-stat vp-bet-row">
+        <button class="icon-btn" id="bet-minus" aria-label="Einsatz verringern">&#8722;</button>
+        <div>
+          <div class="vp-label">Einsatz</div>
+          <div class="vp-value" id="bet-val">1</div>
+        </div>
+        <button class="icon-btn" id="bet-plus" aria-label="Einsatz erhöhen">+</button>
+      </div>
+    </section>
+
+    <!-- Ergebnis -->
+    <div class="vp-result" id="result"></div>
+
+    <!-- Karten -->
+    <section class="vp-cards" id="cards"></section>
+
+    <!-- Aktion -->
+    <footer class="actionbar" style="padding-bottom:env(safe-area-inset-bottom)">
+      <button class="btn primary" id="deal">Karten geben</button>
+    </footer>
+
+  </div>
+  <script type="module" src="minigame.js"></script>
+</body>
+</html>
