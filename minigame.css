@@ -8,6 +8,21 @@
   color: var(--ink);
 }
 
+/* ── Layout wrapper ───────────────────────────────────────────────────────── */
+.vp-layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.vp-game {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
 /* ── Paytable ─────────────────────────────────────────────────────────────── */
 .paytable {
   background: var(--panel);
@@ -128,4 +143,160 @@
 /* tighter actionbar for this page */
 .actionbar {
   padding-top: 4px;
+}
+
+/* ── iPad / Tablet (≥ 600 px) ─────────────────────────────────────────────── */
+@media (min-width: 600px) {
+
+  /* widen the app shell */
+  .minigame-app {
+    max-width: 860px;
+    padding: 8px 32px 16px;
+  }
+
+  /* header fills the wider shell */
+  .minigame-app .topbar {
+    padding: 6px 0 10px;
+  }
+
+  /* side-by-side layout */
+  .vp-layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 28px;
+  }
+
+  /* paytable: fixed width column, sticky so it stays visible while scrolling */
+  .paytable {
+    flex: 0 0 220px;
+    padding: 10px 16px;
+    gap: 4px;
+    position: sticky;
+    top: 0;
+  }
+
+  .pt-row {
+    font-size: 13px;
+    padding: 3px 5px;
+  }
+
+  .pt-head {
+    font-size: 11px;
+    padding-bottom: 7px;
+  }
+
+  /* game column fills remaining space */
+  .vp-game {
+    flex: 1;
+  }
+
+  /* bigger credits/bet numbers */
+  .vp-info {
+    padding: 10px 4px 8px;
+  }
+
+  .vp-value {
+    font-size: 30px;
+  }
+
+  .vp-label {
+    font-size: 11px;
+  }
+
+  .vp-result {
+    font-size: 18px;
+    min-height: 26px;
+  }
+
+  /* bigger cards */
+  .vp-cards {
+    gap: 12px;
+    padding: 16px 0 10px;
+  }
+
+  .vp-cards .card {
+    width: 82px;
+    height: 117px;
+    border-radius: 14px;
+  }
+
+  .vp-cards .card .rank {
+    font-size: 28px;
+  }
+
+  .vp-cards .card .suit {
+    font-size: 23px;
+    margin-top: 2px;
+  }
+
+  .hold-badge {
+    font-size: 11px;
+    min-height: 15px;
+  }
+
+  /* bigger action button */
+  .minigame-app .btn {
+    font-size: 17px;
+    padding: 18px;
+  }
+
+  .minigame-app .actionbar {
+    min-height: auto;
+    padding-top: 8px;
+  }
+}
+
+/* ── iPad Landscape / large tablet (≥ 900 px) ────────────────────────────── */
+@media (min-width: 900px) {
+
+  .minigame-app {
+    max-width: 1000px;
+  }
+
+  .paytable {
+    flex: 0 0 250px;
+    padding: 12px 18px;
+    gap: 5px;
+  }
+
+  .pt-row {
+    font-size: 14px;
+    padding: 4px 6px;
+  }
+
+  .pt-head {
+    font-size: 12px;
+  }
+
+  .vp-cards {
+    gap: 14px;
+  }
+
+  .vp-cards .card {
+    width: 94px;
+    height: 134px;
+    border-radius: 16px;
+    padding: 10px 11px;
+  }
+
+  .vp-cards .card .rank {
+    font-size: 33px;
+  }
+
+  .vp-cards .card .suit {
+    font-size: 26px;
+    margin-top: 3px;
+  }
+
+  .hold-badge {
+    font-size: 12px;
+  }
+
+  .vp-value {
+    font-size: 34px;
+  }
+
+  .vp-result {
+    font-size: 20px;
+  }
 }
